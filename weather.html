@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather</title>
+  <link rel="stylesheet" href="assets/css/weather.css">
+  <style>
+    /* Weather container styling */
+.weather-container {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  color: #fff;
+  text-align: center;
+}
+
+/* Weather card */
+.weather-card {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Weather icon */
+.weather-icon {
+  width: 80px;
+  height: 80px;
+}
+
+/* Loader spinner */
+.loader {
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #fff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  margin: 10px auto;
+  animation: spin 1s linear infinite;
+}
+
+/* Animations */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Backgrounds */
+.default-bg {
+  background: linear-gradient(to right, #2193b0, #6dd5ed);
+}
+.cloudy-bg {
+  background: linear-gradient(to right, #bdc3c7, #2c3e50);
+}
+.rainy-bg {
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+}
+.sunny-bg {
+  background: linear-gradient(to right, #fceabb, #f8b500);
+}
+.snowy-bg {
+  background: linear-gradient(to right, #e6dada, #274046);
+}
+
+/* Input and button styling */
+.search-box input {
+  padding: 10px;
+  width: 70%;
+  border-radius: 5px;
+  border: none;
+}
+.search-box button {
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  background-color: #ffffff88;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.search-box button:hover {
+  background-color: #ffffffbb;
+}
+
+  </style>
+</head>
+<body>
+  
+  <div class="weather-container">
+    <h1>🌤️ Weather</h1>
+
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Enter city name">
+      <button onclick="getWeatherByCity()">Search</button>
+    </div>
+
+    <div id="weatherResult" class="weather-result">
+      <p>Fetching your location weather...</p>
+    </div>
+  </div>
+<footer>
+    <a href="dashboard.html">⬅ Back to Dashboard</a>
+  </footer>
+  <script src="assets/js/weather.js"></script>
+</body>
+</html>
